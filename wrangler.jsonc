@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker names only allow lowercase letters, digits and dashes, so the
+  // repo is cf_ai_book_notes_agent but the Worker is cf-ai-book-notes-agent.
+  "name": "cf-ai-book-notes-agent",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-12-10",
+  // Required by the Agents SDK (crypto, streams and other Node APIs).
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Requirement 1 (LLM): Workers AI binding, used for Llama 3.3.
+  // Models never run on your laptop, so "remote": true sends `npm run dev`
+  // inference to real Workers AI. That needs `npx wrangler login` once.
+  "ai": { "binding": "AI", "remote": true },
+
+  // Requirement 3 (user input): Vite builds the React chat UI into static
+  // assets that this Worker serves. Agent WebSockets (/agents/*) and our
+  // own API (/api/*) skip the asset handler and go straight to the Worker.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/agents/*", "/api/*"]
+  },
+
+  // Requirement 4 (memory/state): one BookNotesAgent Durable Object per
+  // user, each with its own SQLite database (chat history, books, notes,
+  // flashcards, schedules).
+  "durable_objects": {
+    "bindings": [{ "name": "BookNotesAgent", "class_name": "BookNotesAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BookNotesAgent"] }],
+
+  // Requirement 2 (workflow/coordination): durable, retryable pipeline that
+  // chunks, summarizes and stores a chapter in the background.
+  "workflows": [
+    {
+      "name": "ingest-chapter",
+      "binding": "INGEST_CHAPTER_WORKFLOW",
+      "class_name": "IngestChapterWorkflow"
+    }
+  ]
+}

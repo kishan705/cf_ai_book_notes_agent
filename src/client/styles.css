@@ -1,0 +1,589 @@
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #f0ede6;
+  --text: #1f1d1a;
+  --muted: #6b665d;
+  --border: #e2ddd2;
+  --accent: #f38020; /* Cloudflare orange */
+  --accent-text: #ffffff;
+  --accent-soft: #fdebdc;
+  --ok: #2f7d4f;
+  --ok-soft: #e2f3e8;
+  --error: #b42318;
+  --error-soft: #fde7e5;
+  --radius: 10px;
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.08);
+  color-scheme: light dark;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161513;
+    --surface: #1f1e1b;
+    --surface-2: #292724;
+    --text: #ece8e1;
+    --muted: #a39d92;
+    --border: #36332e;
+    --accent-soft: #3b2614;
+    --ok: #6cc18f;
+    --ok-soft: #1c3326;
+    --error: #ff8b80;
+    --error-soft: #3d1f1c;
+    --shadow: 0 8px 30px rgb(0 0 0 / 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+h1 {
+  font-size: 1.2rem;
+}
+h2 {
+  font-size: 1.1rem;
+}
+h3 {
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.82rem;
+}
+.error-text {
+  color: var(--error);
+}
+
+/* ---------- layout ---------- */
+
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  height: 100dvh;
+}
+
+.library {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  overflow-y: auto;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: auto;
+    min-height: 100dvh;
+  }
+  .library {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 45dvh;
+  }
+  .main {
+    min-height: 70dvh;
+  }
+}
+
+/* ---------- buttons ---------- */
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.9rem;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.btn-block {
+  width: 100%;
+}
+.btn-ghost {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.btn-icon {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.btn-icon.recording {
+  background: var(--error);
+  border-color: var(--error);
+  color: #fff;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgb(180 35 24 / 0.2);
+  }
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+}
+.chip:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- library ---------- */
+
+.library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.status-dot.online {
+  background: var(--ok);
+}
+
+.books,
+.chapters,
+.reminders ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.books {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.book-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.chapter {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.chapter-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+}
+.chapter-button:hover {
+  background: var(--surface-2);
+}
+.chapter-title {
+  font-size: 0.9rem;
+}
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-processing {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.badge-ready {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.badge-error {
+  background: var(--error-soft);
+  color: var(--error);
+}
+.chapter .error-text {
+  margin: 0 0.6rem 0.5rem;
+}
+
+.progress {
+  padding: 0 0.6rem 0.5rem;
+}
+.progress-bar {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+  margin-bottom: 0.25rem;
+}
+
+.reminders h3 {
+  margin-top: 0;
+}
+.reminders li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- chat ---------- */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  min-height: 0;
+}
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.chat-header p {
+  margin: 0.1rem 0 0;
+  font-size: 0.82rem;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.empty {
+  margin: auto;
+  max-width: 480px;
+  text-align: center;
+  color: var(--muted);
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.msg-user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--accent-text);
+  border-bottom-right-radius: 4px;
+}
+.msg-assistant {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+.msg-text > :first-child {
+  margin-top: 0;
+}
+.msg-text > :last-child {
+  margin-bottom: 0;
+}
+.msg-text p,
+.msg-text ul,
+.msg-text ol {
+  margin: 0.4rem 0;
+}
+.msg-text ul,
+.msg-text ol {
+  padding-left: 1.2rem;
+}
+.typing {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.tool-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+.tool-chip-error {
+  color: var(--error);
+  background: var(--error-soft);
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 0.5rem;
+}
+.composer textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 0.35rem;
+}
+.composer textarea:focus-visible {
+  outline: none;
+}
+.composer-actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+}
+.hint-error {
+  color: var(--error);
+}
+
+.banner {
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin: 0.5rem 0;
+}
+.banner-error {
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+/* ---------- dialog + panel ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.4);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 20;
+}
+.dialog {
+  width: min(640px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.dialog p {
+  margin: 0;
+}
+.dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  flex: 1;
+}
+.dialog input,
+.dialog textarea {
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+}
+.dialog textarea {
+  resize: vertical;
+}
+.field-row {
+  display: flex;
+  gap: 0.75rem;
+}
+@media (max-width: 520px) {
+  .field-row {
+    flex-direction: column;
+  }
+}
+.dialog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Wide screens: the chapter panel is a third column, so it never covers the chat. */
+.app.with-panel {
+  grid-template-columns: 300px 1fr 400px;
+}
+.panel {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 1.25rem;
+  overflow-y: auto;
+  min-width: 0;
+}
+/* Narrower screens: it slides over the chat instead. */
+@media (max-width: 1100px) {
+  .app.with-panel {
+    grid-template-columns: 300px 1fr;
+  }
+  .panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(420px, 100%);
+    box-shadow: var(--shadow);
+    z-index: 10;
+  }
+}
+@media (max-width: 760px) {
+  .app.with-panel {
+    grid-template-columns: 1fr;
+  }
+}
+.panel h2 {
+  margin-top: 0.1rem;
+}
+.panel p {
+  margin: 0.25rem 0;
+}
+.summary {
+  line-height: 1.6;
+}
+.key-ideas {
+  padding-left: 1.1rem;
+  margin: 0;
+}
+.key-ideas li {
+  margin-bottom: 0.35rem;
+}
+
+.flashcards {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.flashcard {
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  min-height: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.flashcard.flipped {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.flashcard-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 600;
+}

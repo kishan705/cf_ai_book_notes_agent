@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+test/screenshots/
+
+# Local secrets (this project needs none, but never commit them)
+.dev.vars*
+.env*
+
+*.log
+.DS_Store

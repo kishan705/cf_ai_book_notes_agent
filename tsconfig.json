@@ -1,0 +1,11 @@
+{
+  // agents/tsconfig sets ES2021 + TC39 decorators (needed for @callable()),
+  // strict mode and bundler module resolution.
+  "extends": "agents/tsconfig",
+  "compilerOptions": {
+    // Workers runtime + binding types come from env.d.ts (`npm run types`),
+    // not the @cloudflare/workers-types package.
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src", "env.d.ts", "vite.config.ts"]
+}
